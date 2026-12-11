@@ -2,17 +2,26 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, KeyboardEvent } from 'react'
 import About from './sections/About'
 import Experience from './sections/Experience'
+import Projects from './sections/Projects'
+import Skills from './sections/Skills'
+import Other from './sections/Other'
 import { aboutSearchItems } from './sections/About.data'
 import { experienceSearchItems } from './sections/Experience.data'
+import { projectSearchItems } from './sections/Projects.data'
+import { skillsSearchItems } from './sections/Skills.data'
+import { otherSearchItems } from './sections/Other.data'
 import { matchesSearch } from './utils/search.ts'
 import './App.css'
 
 const sections = [
   { id: 'about', title: 'About' },
   { id: 'experience', title: 'Experience' },
+  { id: 'projects', title: 'Projects' },
+  { id: 'skills', title: 'Skills' },
+  { id: 'other', title: 'Other' },
 ]
 
-const searchItems = [...aboutSearchItems, ...experienceSearchItems]
+const searchItems = [...aboutSearchItems, ...experienceSearchItems, ...projectSearchItems, ...skillsSearchItems, ...otherSearchItems]
 
 function App() {
   const [query, setQuery] = useState('')
@@ -111,6 +120,9 @@ function App() {
       <main id="main-content" className="page-content" tabIndex={-1}>
         <About />
         <Experience />
+        <Projects />
+        <Skills />
+        <Other />
       </main>
 
       <dialog

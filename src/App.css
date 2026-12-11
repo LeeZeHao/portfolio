@@ -220,11 +220,10 @@ body:has(.search-dialog[open]) { overflow: hidden; }
 
 .section-label {
   margin: 0 0 26px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+  color: #303030;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.8px;
 }
 
 .page-section h1 {
@@ -239,7 +238,7 @@ body:has(.search-dialog[open]) { overflow: hidden; }
   .header-inner, .page-content { margin-inline: 40px; }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   :root { --header-height: 112px; }
   .header-inner, .page-content { margin-inline: 24px; }
   .header-inner {
@@ -249,7 +248,7 @@ body:has(.search-dialog[open]) { overflow: hidden; }
     padding-block: 14px;
   }
   .search-trigger { grid-column: 2; grid-row: 1; }
-  .section-nav { grid-column: 1 / -1; justify-content: center; }
+  .section-nav { grid-column: 1 / -1; justify-content: flex-start; gap: clamp(12px, 3vw, 24px); overflow-x: auto; white-space: nowrap; }
   .section-nav a { padding-block: 6px; }
   .wordmark { font-size: 22px; }
   .search-form { gap: 12px; padding-inline: 18px; }

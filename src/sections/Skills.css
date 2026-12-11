@@ -1,0 +1,75 @@
+.skills-section {
+  padding-block: 64px 120px;
+  border-top: 1px solid var(--border);
+}
+
+.skills-section > .section-label { text-align: center; }
+.skills-subsection + .skills-subsection { margin-top: 48px; }
+.skills-subsection h3 { margin: 32px 0 24px; font-size: 28px; font-weight: 550; letter-spacing: -0.6px; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+.skills-card {
+  --skill-surface: #f5f5f2;
+  --skill-border: #dededa;
+  --skill-chip: #ebebe7;
+  --skill-ink: #555550;
+  min-width: 0;
+  padding: 26px 28px;
+  border: 1px solid var(--skill-border);
+  border-radius: 26px;
+  background: var(--skill-surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 3%);
+}
+
+.skills-card[data-skill-group='Programming Languages'] {
+  --skill-surface: #eaf0f9;
+  --skill-border: #cbd9ed;
+  --skill-chip: #dce7f6;
+  --skill-ink: #355a87;
+}
+
+.skills-card[data-skill-group='Frameworks'] {
+  --skill-surface: #eeeaf7;
+  --skill-border: #d6caeb;
+  --skill-chip: #e4dbf3;
+  --skill-ink: #634596;
+}
+
+.skills-card[data-skill-group='Libraries'] {
+  --skill-surface: #e8f3f0;
+  --skill-border: #bfddd5;
+  --skill-chip: #d8ebe5;
+  --skill-ink: #286d67;
+}
+
+.skills-card[data-skill-group='Other'] {
+  --skill-surface: #f7f0e5;
+  --skill-border: #e9d8b8;
+  --skill-chip: #f1e4ce;
+  --skill-ink: #805a26;
+}
+
+.skills-card[data-skill-group='Languages'] {
+  --skill-surface: #f7ebee;
+  --skill-border: #e8cdd5;
+  --skill-chip: #f1dfe5;
+  --skill-ink: #864b62;
+}
+
+.skills-card[data-skill-group='Creative Skills'] {
+  --skill-surface: #ecf1e7;
+  --skill-border: #d0dec3;
+  --skill-chip: #e0ead7;
+  --skill-ink: #537046;
+}
+
+.skills-card h4 { margin: 0 0 20px; color: var(--skill-ink); font-size: 17px; font-weight: 600; }
+.skill-list { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.skill-list li { max-width: 100%; padding: 8px 12px; border: 1px solid var(--skill-border); border-radius: 12px; background: var(--skill-chip); color: var(--skill-ink); font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+
+@media (max-width: 680px) {
+  .skills-section { padding-block: 48px 80px; }
+  .skills-grid { grid-template-columns: minmax(0, 1fr); }
+  .skills-card { padding: 22px; border-radius: 20px; }
+  .skills-subsection h3 { font-size: 25px; }
+}

@@ -104,3 +104,36 @@
   .experience-card h4 { font-size: 19px; }
   .experience-card-meta { align-items: flex-start; flex-direction: column; }
 }
+.experience-section [data-category='Academic'] {
+  --category-color: #365b88;
+  --category-tint: #e5edf8;
+  --category-border: #c1d2eb;
+  --category-hover: #d5e2f4;
+  --category-active: #365b88;
+}
+
+.experience-section [data-category='Personal'] {
+  --category-color: #8b425c;
+  --category-tint: #f7e6eb;
+  --category-border: #e7c4cf;
+  --category-hover: #efd2dd;
+  --category-active: #8b425c;
+}
+
+.experience-section [data-category='Leadership Experience'] {
+  --category-color: #77518b;
+  --category-tint: #f1eaf5;
+  --category-border: #dbc8e5;
+  --category-hover: #e9daf0;
+  --category-active: #77518b;
+}
+
+.experience-section [data-category='Volunteer Experience'] {
+  --category-color: #30746e;
+  --category-tint: #e6f3ef;
+  --category-border: #beded4;
+  --category-hover: #d3ebe4;
+  --category-active: #30746e;
+}
+
+.timeline-tags { display: flex; flex-wrap: wrap; gap: 8px; }
