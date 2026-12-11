@@ -1,0 +1,263 @@
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  padding: 12px 18px;
+  background: #303030;
+  color: #fff;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgb(239 239 237 / 95%);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: var(--page-width);
+  min-height: var(--header-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  gap: 52px;
+}
+
+.wordmark {
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.section-nav { display: flex; gap: 28px; }
+
+.section-nav a {
+  padding-block: 12px;
+  font-size: 16px;
+  text-decoration: none;
+  text-underline-offset: 7px;
+}
+
+.section-nav a:hover { text-decoration: underline; }
+.search-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.search-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 84px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 10px 15px;
+  border: 1px solid rgb(120 120 120 / 16%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 32%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 75%);
+  backdrop-filter: blur(12px);
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 160ms, box-shadow 160ms;
+}
+
+.search-trigger:hover {
+  background: rgb(255 255 255 / 65%);
+  box-shadow: inset 0 1px 0 #fff, 0 3px 12px rgb(0 0 0 / 4%);
+}
+
+.search-trigger kbd { font: inherit; font-size: 13px; }
+
+.search-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: clamp(20px, 5vh, 64px) 20px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow-y: auto;
+}
+
+.search-dialog[open] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.search-dialog::backdrop {
+  background: rgb(100 100 100 / 20%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body:has(.search-dialog[open]) { overflow: hidden; }
+
+.search-panel {
+  width: min(720px, 100%);
+  max-height: calc(100dvh - 2 * clamp(20px, 5vh, 64px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 22px;
+  background: rgb(250 250 250 / 87%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 18%), inset 0 1px 0 #fff;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+  min-height: 72px;
+  padding: 14px 24px;
+  border-bottom: 1px solid rgb(100 100 100 / 12%);
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #303030;
+  font-size: 16px;
+}
+
+.search-form:focus-within { box-shadow: inset 0 -2px 0 rgb(100 100 100 / 28%); }
+.search-form input::placeholder { color: #7a7a7a; }
+
+.search-close {
+  min-width: 44px;
+  min-height: 40px;
+  padding: 8px;
+  border: 1px solid rgb(100 100 100 / 18%);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 55%);
+  color: var(--muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.search-close:hover { background: #fff; color: #303030; }
+
+.search-results {
+  min-height: 200px;
+  padding: 28px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.search-heading {
+  margin: 0 0 18px;
+  color: #767676;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 3px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.search-results ul { list-style: none; padding: 0; margin: 0; }
+
+.search-result {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 14px;
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.search-result:hover, .search-result:focus-visible { background: rgb(0 0 0 / 4%); }
+.result-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #80807c; }
+.result-text { display: flex; flex-direction: column; gap: 9px; }
+.result-title { font-size: 16px; }
+.result-detail { font: 12px/1.6 ui-monospace, Consolas, monospace; color: var(--muted); }
+
+.result-enter {
+  margin-left: auto;
+  padding: 7px 9px;
+  border: 1px solid rgb(100 100 100 / 14%);
+  border-radius: 6px;
+  background: rgb(255 255 255 / 65%);
+  color: #777;
+  font-size: 13px;
+}
+
+.search-empty { margin: 30px 14px; color: var(--muted); font-size: 14px; line-height: 1.6; text-align: center; }
+.page-content { max-width: var(--page-width); margin-inline: auto; }
+
+.page-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-height));
+  padding-block: 100px 160px;
+}
+
+.section-label {
+  margin: 0 0 26px;
+  color: #303030;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.page-section h1 {
+  margin: 0;
+  font-size: clamp(56px, 8.5vw, 112px);
+  line-height: 1.1;
+  font-weight: 450;
+  letter-spacing: -0.065em;
+}
+
+@media (max-width: 1200px) {
+  .header-inner, .page-content { margin-inline: 40px; }
+}
+
+@media (max-width: 760px) {
+  :root { --header-height: 112px; }
+  .header-inner, .page-content { margin-inline: 24px; }
+  .header-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+    padding-block: 14px;
+  }
+  .search-trigger { grid-column: 2; grid-row: 1; }
+  .section-nav { grid-column: 1 / -1; justify-content: flex-start; gap: clamp(12px, 3vw, 24px); overflow-x: auto; white-space: nowrap; }
+  .section-nav a { padding-block: 6px; }
+  .wordmark { font-size: 22px; }
+  .search-form { gap: 12px; padding-inline: 18px; }
+  .search-results { padding-inline: 12px; }
+  .page-section { padding-block: 80px 120px; }
+}
+
+@media (max-width: 360px) {
+  .header-inner { gap: 12px; }
+  .wordmark { font-size: 20px; }
+  .search-trigger { min-width: 64px; gap: 6px; padding-inline: 10px; }
+}
