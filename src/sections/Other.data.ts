@@ -24,7 +24,7 @@ export const otherEntries: OtherEntry[] = [
     id: 'teachsg-mentor',
     categories: ['Volunteer Experience'],
     year: 2025,
-    dates: 'Feb 2025 – Sep 2026',
+    dates: 'Feb 2026 – Sep 2026',
     title: 'Mentor',
     subtitle: 'TeachSG Program · Singapore',
     details: [
